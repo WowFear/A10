@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Demo</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            width: min(80%, 600px);
+            margin: 2em auto;
+            border: 2px solid #800000;
+        }
+
+        header {
+            background-color: #800000;
+            color: white;
+            padding: 1em;
+            text-align: center;
+        }
+
+        main {
+            padding: 2em;
+        }
+
+        #cookie-display {
+            background-color: #f6f6f6;
+            border: 1px solid #800000;
+            border-radius: 6px;
+            padding: 1em;
+            margin: 1em 0;
+            font-size: 1.1em;
+        }
+
+        button {
+            background-color: #800000;
+            color: white;
+            border: none;
+            padding: 0.6em 1.2em;
+            font-size: 1em;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1em;
+        }
+
+        button:hover {
+            background-color: #600000;
+        }
+
+        footer {
+            background-color: #800000;
+            color: white;
+            text-align: center;
+            padding: 1em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cookie Demo</h1>
+    </header>
+
+    <main>
+        <h2>Your Cookie Information</h2>
+        <div id="cookie-display">Loading...</div>
+        <button onclick="resetCookie()">Reset Cookie</button>
+    </main>
+
+    <footer>
+        <p>&copy; Mahfuzur Shohid, 2026</p>
+    </footer>
+
+    <script>
+        function setCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + value + expires + "; path=/";
+        }
+
+        function getCookie(name) {
+            var nameEQ = name + "=";
+            var ca = document.cookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function resetCookie() {
+            setCookie("username", "", -1);
+            location.reload();
+        }
+
+        window.onload = function() {
+            var user = getCookie("username");
+            if (user) {
+                document.getElementById("cookie-display").innerHTML =
+                    "Welcome back, <strong>" + user + "</strong>! Your name was saved in a cookie.";
+            } else {
+                var name = prompt("Please enter your name to save a cookie:");
+                if (name && name.trim() !== "") {
+                    setCookie("username", name, 7);
+                    document.getElementById("cookie-display").innerHTML =
+                        "Cookie saved! Welcome, <strong>" + name + "</strong>. Refresh the page to see it load from the cookie!";
+                } else {
+                    document.getElementById("cookie-display").innerHTML =
+                        "No cookie was set. Refresh the page to try again.";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
